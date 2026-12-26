@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "https://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.gz.tour.mapper.FoodMapper">
+
+    <resultMap id="foodMap" type="com.gz.tour.entity.Food">
+        <id column="id" property="id"/>
+        <result column="name" property="name"/>
+        <result column="category" property="category"/>
+        <result column="story" property="story"/>
+        <result column="image" property="image"/>
+        <result column="images" property="images"/>
+        <result column="sort" property="sort"/>
+        <result column="create_time" property="createTime"/>
+        <result column="update_time" property="updateTime"/>
+    </resultMap>
+
+    <select id="selectList" resultMap="foodMap">
+        SELECT id, name, category, story, image, images, sort, create_time, update_time
+        FROM food
+        <where>
+            <if test="category != null and category != ''">
+                AND category = #{category}
+            </if>
+        </where>
+        ORDER BY sort ASC, id ASC
+    </select>
+
+    <select id="selectById" resultMap="foodMap">
+        SELECT id, name, category, story, image, images, sort, create_time, update_time
+        FROM food WHERE id = #{id}
+    </select>
+
+    <insert id="insert" parameterType="com.gz.tour.entity.Food" useGeneratedKeys="true" keyProperty="id">
+        INSERT INTO food (name, category, story, image, images, sort)
+        VALUES (#{name}, #{category}, #{story}, #{image}, #{images}, COALESCE(#{sort}, 0))
+    </insert>
+
+    <update id="update" parameterType="com.gz.tour.entity.Food">
+        UPDATE food
+        SET name = #{name}, category = #{category}, story = #{story},
+            image = #{image}, images = #{images}, sort = #{sort}
+        WHERE id = #{id}
+    </update>
+
+    <delete id="deleteById">
+        DELETE FROM food WHERE id = #{id}
+    </delete>
+
+</mapper>

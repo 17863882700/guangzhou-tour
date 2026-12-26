@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "https://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.gz.tour.mapper.NoticeMapper">
+
+    <resultMap id="noticeMap" type="com.gz.tour.entity.Notice">
+        <id column="id" property="id"/>
+        <result column="title" property="title"/>
+        <result column="content" property="content"/>
+        <result column="publish_time" property="publishTime"/>
+        <result column="enabled" property="enabled"/>
+        <result column="create_time" property="createTime"/>
+        <result column="update_time" property="updateTime"/>
+    </resultMap>
+
+    <select id="selectEnabledList" resultMap="noticeMap">
+        SELECT id, title, content, publish_time, enabled, create_time, update_time
+        FROM notice
+        WHERE enabled = 1
+        ORDER BY publish_time DESC, id DESC
+    </select>
+
+    <select id="selectAll" resultMap="noticeMap">
+        SELECT id, title, content, publish_time, enabled, create_time, update_time
+        FROM notice
+        ORDER BY id DESC
+    </select>
+
+    <select id="selectById" resultMap="noticeMap">
+        SELECT id, title, content, publish_time, enabled, create_time, update_time
+        FROM notice WHERE id = #{id}
+    </select>
+
+    <insert id="insert" parameterType="com.gz.tour.entity.Notice" useGeneratedKeys="true" keyProperty="id">
+        INSERT INTO notice (title, content, enabled)
+        VALUES (#{title}, #{content}, COALESCE(#{enabled}, 1))
+    </insert>
+
+    <update id="update" parameterType="com.gz.tour.entity.Notice">
+        UPDATE notice
+        SET title = #{title}, content = #{content}, enabled = #{enabled}
+        WHERE id = #{id}
+    </update>
+
+    <delete id="deleteById">
+        DELETE FROM notice WHERE id = #{id}
+    </delete>
+
+</mapper>

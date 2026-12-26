@@ -1,0 +1,73 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "https://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.gz.tour.mapper.ScenicMapper">
+
+    <resultMap id="scenicMap" type="com.gz.tour.entity.Scenic">
+        <id column="id" property="id"/>
+        <result column="name" property="name"/>
+        <result column="district" property="district"/>
+        <result column="intro" property="intro"/>
+        <result column="open_time" property="openTime"/>
+        <result column="ticket_price" property="ticketPrice"/>
+        <result column="highlight" property="highlight"/>
+        <result column="images" property="images"/>
+        <result column="views" property="views"/>
+        <result column="sort" property="sort"/>
+        <result column="create_time" property="createTime"/>
+        <result column="update_time" property="updateTime"/>
+    </resultMap>
+
+    <sql id="baseColumn">
+        id, name, district, intro, open_time, ticket_price, highlight, images, views, sort, create_time, update_time
+    </sql>
+
+    <select id="selectList" resultMap="scenicMap">
+        SELECT <include refid="baseColumn"/>
+        FROM scenic
+        <where>
+            <if test="district != null and district != ''">
+                AND district = #{district}
+            </if>
+            <if test="keyword != null and keyword != ''">
+                AND (name LIKE CONCAT('%', #{keyword}, '%')
+                     OR intro LIKE CONCAT('%', #{keyword}, '%'))
+            </if>
+        </where>
+        ORDER BY sort ASC, views DESC
+    </select>
+
+    <select id="selectById" resultMap="scenicMap">
+        SELECT <include refid="baseColumn"/>
+        FROM scenic
+        WHERE id = #{id}
+    </select>
+
+    <update id="incrementViews">
+        UPDATE scenic SET views = views + 1 WHERE id = #{id}
+    </update>
+
+    <insert id="insert" parameterType="com.gz.tour.entity.Scenic" useGeneratedKeys="true" keyProperty="id">
+        INSERT INTO scenic (name, district, intro, open_time, ticket_price, highlight, images, views, sort)
+        VALUES (#{name}, #{district}, #{intro}, #{openTime}, #{ticketPrice}, #{highlight}, #{images},
+                COALESCE(#{views}, 0), COALESCE(#{sort}, 0))
+    </insert>
+
+    <update id="update" parameterType="com.gz.tour.entity.Scenic">
+        UPDATE scenic
+        SET name = #{name},
+            district = #{district},
+            intro = #{intro},
+            open_time = #{openTime},
+            ticket_price = #{ticketPrice},
+            highlight = #{highlight},
+            images = #{images},
+            sort = #{sort}
+        WHERE id = #{id}
+    </update>
+
+    <delete id="deleteById">
+        DELETE FROM scenic WHERE id = #{id}
+    </delete>
+
+</mapper>

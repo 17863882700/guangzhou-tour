@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "https://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.gz.tour.mapper.BannerMapper">
+
+    <resultMap id="bannerMap" type="com.gz.tour.entity.Banner">
+        <id column="id" property="id"/>
+        <result column="title" property="title"/>
+        <result column="image_url" property="imageUrl"/>
+        <result column="link_url" property="linkUrl"/>
+        <result column="sort" property="sort"/>
+        <result column="enabled" property="enabled"/>
+        <result column="create_time" property="createTime"/>
+        <result column="update_time" property="updateTime"/>
+    </resultMap>
+
+    <select id="selectEnabledList" resultMap="bannerMap">
+        SELECT id, title, image_url, link_url, sort, enabled, create_time, update_time
+        FROM banner
+        WHERE enabled = 1
+        ORDER BY sort ASC, id ASC
+    </select>
+
+    <select id="selectAll" resultMap="bannerMap">
+        SELECT id, title, image_url, link_url, sort, enabled, create_time, update_time
+        FROM banner
+        ORDER BY sort ASC, id ASC
+    </select>
+
+    <select id="selectById" resultMap="bannerMap">
+        SELECT id, title, image_url, link_url, sort, enabled, create_time, update_time
+        FROM banner WHERE id = #{id}
+    </select>
+
+    <insert id="insert" parameterType="com.gz.tour.entity.Banner" useGeneratedKeys="true" keyProperty="id">
+        INSERT INTO banner (title, image_url, link_url, sort, enabled)
+        VALUES (#{title}, #{imageUrl}, #{linkUrl}, COALESCE(#{sort}, 0), COALESCE(#{enabled}, 1))
+    </insert>
+
+    <update id="update" parameterType="com.gz.tour.entity.Banner">
+        UPDATE banner
+        SET title = #{title}, image_url = #{imageUrl}, link_url = #{linkUrl},
+            sort = #{sort}, enabled = #{enabled}
+        WHERE id = #{id}
+    </update>
+
+    <delete id="deleteById">
+        DELETE FROM banner WHERE id = #{id}
+    </delete>
+
+</mapper>

@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "https://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.gz.tour.mapper.StrategyMapper">
+
+    <resultMap id="strategyMap" type="com.gz.tour.entity.Strategy">
+        <id column="id" property="id"/>
+        <result column="title" property="title"/>
+        <result column="cover" property="cover"/>
+        <result column="content" property="content"/>
+        <result column="author" property="author"/>
+        <result column="views" property="views"/>
+        <result column="publish_status" property="publishStatus"/>
+        <result column="create_time" property="createTime"/>
+        <result column="update_time" property="updateTime"/>
+    </resultMap>
+
+    <sql id="baseColumn">
+        id, title, cover, content, author, views, publish_status, create_time, update_time
+    </sql>
+
+    <select id="selectPublishedList" resultMap="strategyMap">
+        SELECT <include refid="baseColumn"/>
+        FROM strategy
+        WHERE publish_status = 1
+        ORDER BY views DESC, id DESC
+    </select>
+
+    <select id="selectAll" resultMap="strategyMap">
+        SELECT <include refid="baseColumn"/>
+        FROM strategy
+        ORDER BY id DESC
+    </select>
+
+    <select id="selectById" resultMap="strategyMap">
+        SELECT <include refid="baseColumn"/>
+        FROM strategy
+        WHERE id = #{id}
+    </select>
+
+    <update id="incrementViews">
+        UPDATE strategy SET views = views + 1 WHERE id = #{id}
+    </update>
+
+    <insert id="insert" parameterType="com.gz.tour.entity.Strategy" useGeneratedKeys="true" keyProperty="id">
+        INSERT INTO strategy (title, cover, content, author, views, publish_status)
+        VALUES (#{title}, #{cover}, #{content}, #{author}, COALESCE(#{views}, 0), COALESCE(#{publishStatus}, 1))
+    </insert>
+
+    <update id="update" parameterType="com.gz.tour.entity.Strategy">
+        UPDATE strategy
+        SET title = #{title}, cover = #{cover}, content = #{content},
+            author = #{author}, publish_status = #{publishStatus}
+        WHERE id = #{id}
+    </update>
+
+    <delete id="deleteById">
+        DELETE FROM strategy WHERE id = #{id}
+    </delete>
+
+</mapper>
