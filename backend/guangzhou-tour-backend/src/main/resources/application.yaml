@@ -1,20 +1,23 @@
 server:
   port: 8080
-  servlet:
-    context-path: /api
 
 spring:
   application:
     name: guangzhou-tour-backend
   datasource:
-    driver-class-name: com.mysql.cj.jdbc.Driver
-    url: jdbc:mysql://127.0.0.1:3306/guangzhou_tour?useUnicode=true&characterEncoding=UTF-8&serverTimezone=Asia/Shanghai&useSSL=false&allowPublicKeyRetrieval=true
-    username: root
-    password: root123456
+    driver-class-name: ${DB_DRIVER:com.mysql.cj.jdbc.Driver}
+    url: ${DB_URL:jdbc:mysql://127.0.0.1:3306/guangzhou_tour?useUnicode=true&characterEncoding=UTF-8&serverTimezone=Asia/Shanghai&useSSL=false&allowPublicKeyRetrieval=true}
+    username: ${DB_USER:root}
+    password: ${DB_PASSWORD:root123456}
   servlet:
     multipart:
       max-file-size: 5MB
       max-request-size: 5MB
+  # 可选：仅在线上 PostgreSQL 首次初始化时设 DB_INIT_MODE=always，跑完种子后改回 never，避免每次重启清表
+  sql:
+    init:
+      mode: ${DB_INIT_MODE:never}
+      schema-locations: classpath:sql/schema-postgres.sql
 
 mybatis:
   mapper-locations: classpath:mapper/*.xml

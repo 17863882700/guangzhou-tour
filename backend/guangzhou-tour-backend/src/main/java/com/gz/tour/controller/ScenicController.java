@@ -16,7 +16,7 @@ import java.util.List;
  * 景点接口（前台游客端）
  */
 @RestController
-@RequestMapping("/scenic")
+@RequestMapping("/api/scenic")
 public class ScenicController {
 
     @Autowired

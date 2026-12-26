@@ -15,7 +15,7 @@ import java.util.Map;
  * 后台自检接口（验证登录鉴权是否生效），后续业务 CRUD 接口也放在 /admin 下
  */
 @RestController
-@RequestMapping("/admin")
+@RequestMapping("/api/admin")
 public class AdminController {
 
     @GetMapping("/me")

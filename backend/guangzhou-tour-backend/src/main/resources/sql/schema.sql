@@ -10,8 +10,8 @@ USE guangzhou_tour;
 -- ----------------------------
 -- 1. 用户表（游客 / 管理员）
 -- ----------------------------
-DROP TABLE IF EXISTS `user`;
-CREATE TABLE `user` (
+DROP TABLE IF EXISTS users;
+CREATE TABLE users (
     `id`            BIGINT       NOT NULL AUTO_INCREMENT COMMENT '主键',
     `username`      VARCHAR(50)  NOT NULL COMMENT '登录名',
     `password`      VARCHAR(100) NOT NULL COMMENT '密码（加密存储）',
@@ -154,7 +154,7 @@ CREATE TABLE `notice` (
 -- 说明：种子脚本先写初始明文，后端启动时 PasswordMigrationRunner 会自动转为 BCrypt 哈希；
 -- 后续新注册账号在代码层直接加密入库。
 -- ----------------------------
-INSERT INTO `user` (`username`, `password`, `nickname`, `role`) VALUES
+INSERT INTO users (`username`, `password`, `nickname`, `role`) VALUES
 ('admin', '123456', '管理员', 'ADMIN'),
 ('guest', '123456', '广州游客', 'USER');
 

@@ -19,7 +19,7 @@ import java.util.List;
  * 后台非遗管理（仅管理员）
  */
 @RestController
-@RequestMapping("/admin/heritage")
+@RequestMapping("/api/admin/heritage")
 public class AdminHeritageController {
 
     @Autowired

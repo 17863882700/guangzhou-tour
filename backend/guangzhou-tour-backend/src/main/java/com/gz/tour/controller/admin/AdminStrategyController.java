@@ -19,7 +19,7 @@ import java.util.List;
  * 后台攻略管理（仅管理员）
  */
 @RestController
-@RequestMapping("/admin/strategy")
+@RequestMapping("/api/admin/strategy")
 public class AdminStrategyController {
 
     @Autowired

@@ -15,7 +15,7 @@ import java.util.List;
  * 游玩攻略接口（前台）
  */
 @RestController
-@RequestMapping("/strategy")
+@RequestMapping("/api/strategy")
 public class StrategyController {
 
     @Autowired

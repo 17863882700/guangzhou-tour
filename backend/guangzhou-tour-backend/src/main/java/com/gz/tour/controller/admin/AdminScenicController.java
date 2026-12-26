@@ -19,7 +19,7 @@ import java.util.List;
  * 后台景点管理（仅管理员，已由 AuthInterceptor 保护）
  */
 @RestController
-@RequestMapping("/admin/scenic")
+@RequestMapping("/api/admin/scenic")
 public class AdminScenicController {
 
     @Autowired

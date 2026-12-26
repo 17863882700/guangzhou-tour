@@ -16,7 +16,7 @@ import java.util.List;
  * 岭南美食接口（前台）
  */
 @RestController
-@RequestMapping("/food")
+@RequestMapping("/api/food")
 public class FoodController {
 
     @Autowired

@@ -20,7 +20,7 @@ import java.util.List;
  * 评论接口（前台：查询已通过审核评论 + 提交待审核评论）
  */
 @RestController
-@RequestMapping("/comment")
+@RequestMapping("/api/comment")
 public class CommentController {
 
     @Autowired

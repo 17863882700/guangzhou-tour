@@ -14,7 +14,7 @@ import java.util.List;
  * 首页轮播图接口（前台）
  */
 @RestController
-@RequestMapping("/banner")
+@RequestMapping("/api/banner")
 public class BannerController {
 
     @Autowired

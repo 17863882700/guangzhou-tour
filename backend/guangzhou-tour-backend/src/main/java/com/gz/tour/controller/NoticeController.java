@@ -14,7 +14,7 @@ import java.util.List;
  * 公告通知接口（前台）
  */
 @RestController
-@RequestMapping("/notice")
+@RequestMapping("/api/notice")
 public class NoticeController {
 
     @Autowired

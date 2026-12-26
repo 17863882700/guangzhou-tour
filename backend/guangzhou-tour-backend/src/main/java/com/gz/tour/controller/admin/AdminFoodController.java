@@ -19,7 +19,7 @@ import java.util.List;
  * 后台美食管理（仅管理员）
  */
 @RestController
-@RequestMapping("/admin/food")
+@RequestMapping("/api/admin/food")
 public class AdminFoodController {
 
     @Autowired

@@ -22,7 +22,7 @@ import java.util.List;
  * 后台评论管理（仅管理员）：审核、置顶、删除
  */
 @RestController
-@RequestMapping("/admin/comment")
+@RequestMapping("/api/admin/comment")
 public class AdminCommentController {
 
     @Autowired

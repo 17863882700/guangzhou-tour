@@ -15,7 +15,7 @@ import java.io.IOException;
  * 后台图片上传（仅管理员），上传后返回可访问的相对路径
  */
 @RestController
-@RequestMapping("/admin/upload")
+@RequestMapping("/api/admin/upload")
 public class AdminUploadController {
 
     @Autowired

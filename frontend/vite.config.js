@@ -9,6 +9,11 @@ export default defineConfig({
       '@': fileURLToPath(new URL('./src', import.meta.url))
     }
   },
+  build: {
+    // 前端打包产物直接输出到后端静态资源目录，由后端同源托管 SPA
+    outDir: '../backend/guangzhou-tour-backend/src/main/resources/static',
+    emptyOutDir: true
+  },
   server: {
     port: 5173,
     proxy: {
@@ -18,8 +23,7 @@ export default defineConfig({
       },
       '/uploads': {
         target: 'http://127.0.0.1:8080',
-        changeOrigin: true,
-        rewrite: (path) => '/api' + path
+        changeOrigin: true
       }
     }
   }

@@ -14,7 +14,7 @@ import java.util.List;
  * 非遗文化接口（前台）
  */
 @RestController
-@RequestMapping("/heritage")
+@RequestMapping("/api/heritage")
 public class HeritageController {
 
     @Autowired

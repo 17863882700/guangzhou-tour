@@ -19,7 +19,7 @@ import java.util.List;
  * 后台公告管理（仅管理员）
  */
 @RestController
-@RequestMapping("/admin/notice")
+@RequestMapping("/api/admin/notice")
 public class AdminNoticeController {
 
     @Autowired

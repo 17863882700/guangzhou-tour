@@ -19,7 +19,7 @@ import java.util.List;
  * 后台轮播图管理（仅管理员）
  */
 @RestController
-@RequestMapping("/admin/banner")
+@RequestMapping("/api/admin/banner")
 public class AdminBannerController {
 
     @Autowired

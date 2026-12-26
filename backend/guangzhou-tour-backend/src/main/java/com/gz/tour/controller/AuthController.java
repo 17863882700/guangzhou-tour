@@ -27,7 +27,7 @@ import java.io.IOException;
  * 登录认证接口
  */
 @RestController
-@RequestMapping("/auth")
+@RequestMapping("/api/auth")
 public class AuthController {
 
     @Autowired

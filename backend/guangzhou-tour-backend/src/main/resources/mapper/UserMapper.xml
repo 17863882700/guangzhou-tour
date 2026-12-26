@@ -16,34 +16,34 @@
 
     <select id="selectByUsername" resultMap="userMap">
         SELECT id, username, password, nickname, avatar, role, create_time, update_time
-        FROM `user`
+        FROM users
         WHERE username = #{username}
     </select>
 
     <select id="selectById" resultMap="userMap">
         SELECT id, username, password, nickname, avatar, role, create_time, update_time
-        FROM `user`
+        FROM users
         WHERE id = #{id}
     </select>
 
     <insert id="insert" parameterType="com.gz.tour.entity.User" useGeneratedKeys="true" keyProperty="id">
-        INSERT INTO `user` (username, password, nickname, avatar, role)
+        INSERT INTO users (username, password, nickname, avatar, role)
         VALUES (#{username}, #{password}, #{nickname}, #{avatar}, #{role})
     </insert>
 
     <select id="selectAll" resultMap="userMap">
         SELECT id, username, password, nickname, avatar, role, create_time, update_time
-        FROM `user`
+        FROM users
     </select>
 
     <update id="updatePassword">
-        UPDATE `user`
+        UPDATE users
         SET password = #{password}
         WHERE id = #{id}
     </update>
 
     <update id="updateProfile">
-        UPDATE `user`
+        UPDATE users
         SET nickname = #{nickname}, avatar = #{avatar}
         WHERE id = #{id}
     </update>
