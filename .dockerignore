@@ -1,0 +1,10 @@
+# 构建上下文排除项，避免本地产物与依赖进入镜像构建
+node_modules/
+**/node_modules/
+**/target/
+**/dist/
+.git/
+.idea/
+.vscode/
+**/*.iml
+backend/guangzhou-tour-backend/src/main/resources/static/
