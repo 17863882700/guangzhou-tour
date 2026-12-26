@@ -67,7 +67,7 @@
     <section class="container section">
       <h3 class="section-title">热门景点</h3>
       <div class="grid grid-4">
-        <router-link to="/scenic/{{ s.id }}" class="card item" v-for="s in scenicTop" :key="s.id">
+        <router-link :to="`/scenic/${s.id}`" class="card item" v-for="s in scenicTop" :key="s.id">
           <CoverImage :src="s.images" :title="s.name" variant="scenic" emoji="🏞️" />
           <div class="item-body">
             <div class="item-title">{{ s.name }}</div>
@@ -95,7 +95,7 @@
     <section class="container section">
       <h3 class="section-title">游玩攻略</h3>
       <div class="grid grid-3">
-        <router-link to="/strategy/{{ st.id }}" class="card item" v-for="st in strategyTop" :key="st.id">
+        <router-link :to="`/strategy/${st.id}`" class="card item" v-for="st in strategyTop" :key="st.id">
           <CoverImage :src="st.cover" :title="st.title" variant="strategy" emoji="🗺️" />
           <div class="item-body">
             <div class="item-title">{{ st.title }}</div>

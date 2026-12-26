@@ -14,7 +14,7 @@
     </div>
 
     <div class="grid grid-4" v-if="list.length">
-      <router-link to="/food/{{ f.id }}" class="card item" v-for="f in list" :key="f.id">
+      <router-link :to="`/food/${f.id}`" class="card item" v-for="f in list" :key="f.id">
         <CoverImage :src="f.image || f.images" :title="f.name" variant="food" emoji="🍤" />
         <div class="item-body">
           <div class="item-title">{{ f.name }}</div>

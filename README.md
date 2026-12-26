@@ -161,7 +161,7 @@ java -jar target/guangzhou-tour-0.0.1-SNAPSHOT.jar
 
 ### 4. 访问与校验
 - 线上地址形如 `https://guangzhou-tour.onrender.com`。
-- 校验：首页可打开、`/api/health` 返回正常、景点/美食/非遗列表有数据、配图 `/uploads/*.png` 可加载、管理员可登录后台 `/admin`。
+- 校验：首页可打开、`/api/health` 返回正常、景点/美食/非遗列表有数据、配图 `/uploads/*.jpg` 可加载、管理员可登录后台 `/admin`。
 
 ### 说明与限制
 - Render 免费 Web Service 15 分钟无访问会休眠，冷启动需等待数十秒；免费 PostgreSQL 有容量与有效期限制。

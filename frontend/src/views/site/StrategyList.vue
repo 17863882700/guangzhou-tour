@@ -2,7 +2,7 @@
   <div class="container section">
     <h3 class="section-title">游玩攻略</h3>
     <div class="grid grid-2">
-      <router-link to="/strategy/{{ st.id }}" class="card item" v-for="st in list" :key="st.id">
+      <router-link :to="`/strategy/${st.id}`" class="card item" v-for="st in list" :key="st.id">
         <CoverImage :src="st.cover" :title="st.title" variant="strategy" emoji="🗺️" />
         <div class="item-body">
           <div class="item-title">{{ st.title }}</div>
